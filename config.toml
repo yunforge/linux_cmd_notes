@@ -1,0 +1,7 @@
+ask_before_ai = true
+auto_save_ai = true
+ask_before_save = false
+ai_note_language = "zh-CN"
+ai_provider = "claude"
+editor = "nvim"
+language = "zh"
