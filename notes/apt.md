@@ -1,9 +1,11 @@
+# ubuntu apt 包管理命令
+
 ```bash
-# 1. 安装或更新软件包之前，建议更新软件包列表，以确保获取到的是最新的软件包版本
+# 1. 更新软件包列表，以确保获取到的是最新的软件包版本
 sudo apt update
 
-# 2. 安装软件包
-sudo apt install <oackage_name>
+# 2. 安装指定软件包
+sudo apt install <package_name>
 
 # 3. 升级系统中所有已经安装的软件包到最新版本
 sudo apt upgrade
