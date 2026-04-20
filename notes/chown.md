@@ -26,16 +26,12 @@ chown [选项] [新用户][:[新群组]] 文件/目录
 ```bash
 # 1. 更改文件所有者
 sudo chown wm data.txt
-
 # 2. 更改文件的所有者和所在群组
 sudo chown wm:group1 data.txt
-
 # 3. 只更改文件所在群组
 sudo chown :group1 data.txt
-
 # 4. 递归更改目录及其子文件的所有者和所在群组
 sudo chown -R wm:group1 /home/wm/www
-
 # 5. 使用参考文件的所有者和所在群组
 sudo chown --reference=example.txt data.txt
 ```

@@ -1,4 +1,3 @@
-```markdown
 # ripgrep (rg) 速查笔记
 
 ## 简介
@@ -30,68 +29,25 @@ ripgrep（简称 rg）是一款面向行的搜索工具，递归地在当前目�
 
 ## 示例
 
-### 1. 在当前目录递归搜索字符串
-
 ```bash
+# 1. 在当前目录递归搜索包含 "function main` 的所有行
 rg "function main"
-```
-
-在项目中搜索包含 `function main` 的所有行。
-
-### 2. 指定文件类型搜索
-
-```bash
+# 2. 指定文件类型搜索，只在 .js 文件中搜索 console.log
 rg -t js "console\.log"
-```
-
-只在 `.js` 文件中搜索 `console.log`。
-
-### 3. 显示上下文内容
-
-```bash
+# 3. 显示上下文内容，搜索 TODO 并显示其前后各 3 行
 rg -C 3 "TODO"
-```
-
-搜索 `TODO` 并显示其前后各 3 行内容。
-
-### 4. 查找特定函数定义
-
-```bash
+# 4. 查找特定函数定义
+# 只在 Python 文件中搜索 def fetch_data 函数
 rg -w --type py "def fetch_data"
-```
-
-在 Python 文件中精确匹配 `def fetch_data` 这个单词。
-
-### 5. 列出包含匹配的文件名
-
-```bash
+# 5. 列出包含匹配的文件路径列表
 rg -l "api_key"
-```
-
-只输出包含 `api_key` 的文件路径列表。
-
-### 6. 结合 glob 模式过滤文件
-
-```bash
-rg "config" -g "*.json" -g "!package*.json"
-```
-
-在 `.json` 文件中搜索 `config`，但排除 `package*.json` 文件。
-
-### 7. 搜索隐藏文件并忽略 gitignore
-
-```bash
+# 6. 搜索所有文件，包括隐藏文件和被 .gitignore 忽略的文件
 rg --hidden --no-ignore "secret"
 ```
-
-搜索所有文件，包括隐藏文件和被 `.gitignore` 忽略的文件。
 
 ## 注意事项
 
 - **默认行为**：rg 会自动跳过 `.gitignore` 指定的文件、隐藏文件和二进制文件
-- **性能优势**：rg 使用多线程和内存映射，比传统 grep 更快
 - **正则语法**：默认使用 Rust 正则语法，支持 Unicode
 - **输出着色**：rg 会自动检测终端并启用彩色输出，使用 `--color never` 可禁用
 - **文件类型**：使用 `rg --type-list` 查看所有支持的文件类型
-- **与 grep 的区别**：rg 默认递归搜索当前目录，无需指定 `-r` 参数
-```

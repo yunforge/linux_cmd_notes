@@ -1,17 +1,13 @@
+# ls 命令速查笔记
+
 **功能**：是显示目录中的文件及其属性信息。
 
 ## 参考示例
 
 ```bash
-# 列出当前目录下包含的全部文件
-ls 
-# 列出指定目录 /bin 下包含的全部文件
-ls /bin 
-# 列出 /bin 目录下的所有文件（包含隐藏文件）
-ls -al /bin 
+$ ls -al /bin 
+lrwxrwxrwx 1 root root 7 Apr 22  2024 /bin -> usr/bin/
 ```
-
-![](https://raw.githubusercontent.com/wmjim/blogimages/main/20260308211412263.png)
 
 从左至右：
 
