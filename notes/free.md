@@ -1,39 +1,15 @@
-**功能**：显示内存使用情况（RAM 和 Swap）。
-**语法格式**：`free [选项]`
-
-## 常用选项
-
-- `-b/-k/-m/-g`：指定输出单位（字节/KB/MB/GB）
-- `-h`：人类可读格式
-- `-t`：显示总和
-- `-s <秒数>`：持续监控
-- `-c <次数>`：重复次数（与 -s 配合）
-- `-l`：显示高低内存统计
-
-## 示例
+`free`：用来查看**系统内存和交换空间的使用情况**。
 
 ```bash
-# 查看内存使用情况
-free
-
-# 人类可读格式
-free -h
-
-# 显示总和
-free -ht
-
-# 持续监控（每秒刷新）
-free -h -s 1
-
-# 监控5次后退出
-free -h -s 1 -c 5
-
-# 以 MB 为单位
-free -m
-
-# 显示详细信息
-free -l
-
-# 查看内存和 Swap 详情
-cat /proc/meminfo
+$ free -h
+        total    used    free   shared  buff/cache   available
+Mem:     15Gi   3.9Gi   9.4Gi    120Mi       2.2Gi        11Gi
+Swap:   2.0Gi      0B   2.0Gi
 ```
+
+- total：总内存
+- used：已用内存
+- free：完全空闲内存
+- shared：共享内存，主要是 tmpfs
+- buff/cache：内核缓冲和页缓存
+- available：估计可分配给新应用的内存

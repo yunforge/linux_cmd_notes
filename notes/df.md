@@ -1,38 +1,9 @@
-**功能**：显示磁盘空间使用情况。
-**语法格式**：`df [选项] [文件/目录]`
-
-## 常用选项
-
-- `-h`：人类可读格式（KB/MB/GB）
-- `-T`：显示文件系统类型
-- `-i`：显示 inode 信息
-- `-l`：只显示本地文件系统
-- `-B <大小>`：指定块大小
-
-## 示例
+`df`：disk free 缩写，用来查看**文件系统磁盘空间使用情况**。
 
 ```bash
-# 查看磁盘使用情况
-df
-
-# 人类可读格式
-df -h
-
-# 显示文件系统类型
-df -Th
-
-# 查看特定目录所在分区
-df -h /home
-
-# 查看 inode 使用情况
-df -i
-
-# 按大小排序（需要管道）
-df -h | sort -hrk 4
-
-# 显示所有文件系统（包括虚拟）
-df -a
-
-# 指定块大小
-df -BG 1 /home
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       466G  214G  229G  49% /
+/dev/sda1       511M  5.3M  506M   2% /boot/efi
+tmpfs           7.8G     0  7.8G   0% /dev/shm
 ```
